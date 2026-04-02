@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm With The Dog — Irlam, Manchester</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBF5;--dark:#100C08;--orange:#E85A18;--orange-l:#F07830;
+  --navy:#0E2040;--navy-l:#1A3060;--sand:#F0C870;--sand-l:#F8DC98;
+  --cream:#F5EDD8;--cream2:#EAE0C0;--text:#1A1208;--muted:#7A6A58;
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* DOG PAW CURSOR TRAIL */
+@keyframes pawPop{0%{transform:scale(0) rotate(-20deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:0}}
+
+nav{position:fixed;top:0;width:100%;z-index:200;padding:1.2rem 5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,251,245,.96);backdrop-filter:blur(14px);border-bottom:2px solid var(--orange)}
+.logo{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--dark);letter-spacing:-1px}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:600;transition:color .2s;letter-spacing:.5px}
+.nav-links a:hover{color:var(--orange)}
+.nav-btn{background:var(--orange);color:white;padding:.65rem 1.8rem;text-decoration:none;font-size:.8rem;font-weight:700;letter-spacing:.5px;transition:all .25s;box-shadow:0 6px 20px rgba(232,90,24,.3)}
+.nav-btn:hover{background:var(--dark);transform:translateY(-2px)}
+
+/* HERO — full width bold editorial */
+.hero{min-height:100vh;padding-top:72px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-l{background:var(--navy);padding:7rem 4rem 5rem 6rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero-l::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0%,rgba(232,90,24,.25),transparent 50%),radial-gradient(ellipse at 0% 100%,rgba(232,90,24,.1),transparent 50%)}
+.hero-bg{position:absolute;font-family:'Syne',sans-serif;font-weight:800;font-size:14rem;color:rgba(255,255,255,.025);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;letter-spacing:-5px}
+.h-tag{position:relative;display:inline-flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:.5rem 1.2rem;font-size:.7rem;color:rgba(255,255,255,.75);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:2.5rem;width:fit-content;animation:fadeUp .8s ease both}
+.hero h1{position:relative;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3rem,6vw,5.5rem);line-height:.95;color:white;letter-spacing:-3px;margin-bottom:1.2rem;animation:fadeUp .8s ease both .1s}
+.hero h1 .line2{color:var(--orange);font-style:italic;font-family:'Libre Baskerville',serif;font-size:.75em;letter-spacing:0px}
+.hero-sub{position:relative;font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.1rem;color:rgba(255,255,255,.55);margin-bottom:1.8rem;animation:fadeUp .8s ease both .2s}
+.hero p{position:relative;font-size:.95rem;color:rgba(255,255,255,.5);line-height:1.9;max-width:420px;margin-bottom:3rem;font-weight:400;animation:fadeUp .8s ease both .3s}
+.hero-btns{position:relative;display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s ease both .4s}
+.btn-orange{background:var(--orange);color:white;padding:1rem 2.5rem;text-decoration:none;font-weight:700;font-size:.88rem;letter-spacing:.5px;transition:all .3s;box-shadow:0 8px 24px rgba(232,90,24,.35)}
+.btn-orange:hover{background:var(--orange-l);transform:translateY(-3px);box-shadow:0 16px 40px rgba(232,90,24,.35)}
+.btn-ghost{border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8);padding:1rem 2.5rem;text-decoration:none;font-weight:600;font-size:.88rem;transition:all .3s}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+.hero-r{background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:4rem 3rem;gap:1.2rem;position:relative}
+.hero-r::before{content:'🐕';font-size:16rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.04;pointer-events:none}
+.sc{position:relative;background:white;padding:1.5rem 2rem;border-left:4px solid var(--orange);box-shadow:0 4px 20px rgba(0,0,0,.05);transition:all .3s}
+.sc:hover{transform:translateX(6px);box-shadow:0 8px 30px rgba(232,90,24,.1)}
+.sc-n{font-family:'Syne',sans-serif;font-weight:800;font-size:2.5rem;color:var(--navy);line-height:1;letter-spacing:-2px}
+.sc-l{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-top:.3rem;font-weight:600}
+.sc-dark{background:var(--navy);border-color:var(--orange)}
+.sc-dark .sc-n{color:var(--orange)}
+.sc-dark .sc-l{color:rgba(255,255,255,.4)}
+
+/* STRIP */
+.strip{background:var(--orange);padding:1rem 5rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem}
+.si{color:white;font-size:.8rem;font-weight:700;display:flex;align-items:center;gap:.5rem;letter-spacing:.5px}
+
+/* ABOUT */
+.about{padding:9rem 6rem;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;background:white}
+.sl{font-size:.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:1rem;display:block}
+.sh{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.5rem,4vw,3.8rem);color:var(--dark);line-height:.95;letter-spacing:-2px;margin-bottom:1.5rem}
+.sh em{color:var(--orange);font-style:italic;font-family:'Libre Baskerville',serif;font-weight:400;font-size:.85em}
+.about p{color:var(--muted);line-height:1.95;font-size:.97rem;margin-bottom:1rem;font-weight:400}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.feat{padding:1.3rem;background:var(--cream);border-bottom:3px solid var(--cream2);transition:all .3s}
+.feat:hover{border-color:var(--orange)}
+.feat-icon{font-size:1.5rem;margin-bottom:.6rem;display:block}
+.feat-title{font-weight:700;font-size:.88rem;color:var(--dark);margin-bottom:.2rem}
+.feat-desc{font-size:.78rem;color:var(--muted);line-height:1.5;font-weight:400}
+.lizzie-card{background:var(--navy);padding:3rem;position:relative;overflow:hidden}
+.lc::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0%,rgba(232,90,24,.2),transparent 50%)}
+.lc-tag{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.5rem;display:block;position:relative}
+.lc-stars{color:var(--sand);font-size:.9rem;letter-spacing:2px;margin-bottom:.8rem;position:relative}
+.lc-text{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.75);line-height:1.75;margin-bottom:1rem;position:relative}
+.lc-author{color:rgba(255,255,255,.35);font-size:.75rem;position:relative;font-weight:600}
+
+/* SERVICES */
+.services{padding:9rem 6rem;background:var(--bg)}
+.services-header{text-align:center;margin-bottom:5rem}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--cream2)}
+.svc{background:var(--bg);padding:3rem 2.5rem;transition:background .3s;position:relative;overflow:hidden}
+.svc::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.svc:hover{background:white}
+.svc:hover::before{transform:scaleX(1)}
+.svc-icon{font-size:2.5rem;margin-bottom:1.5rem;display:block}
+.svc h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--dark);margin-bottom:.8rem;letter-spacing:-1px}
+.svc p{color:var(--muted);font-size:.88rem;line-height:1.8;font-weight:400}
+
+/* REVIEWS */
+.reviews{padding:9rem 6rem;background:var(--dark)}
+.reviews-header{text-align:center;margin-bottom:5rem}
+.reviews-header .sh{color:white}
+.reviews-header .sl{color:rgba(255,255,255,.3)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.rev{background:var(--dark);padding:3rem;transition:background .3s}
+.rev:hover{background:rgba(232,90,24,.06)}
+.rev-s{color:var(--sand);letter-spacing:3px;margin-bottom:1.5rem;font-size:.9rem}
+.rev-t{font-family:'Libre Baskerville',serif;font-style:italic;font-size:.98rem;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:2rem}
+.rev-a{display:flex;align-items:center;gap:1rem}
+.rev-av{width:44px;height:44px;background:var(--orange);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.9rem;flex-shrink:0}
+.rev-n{color:white;font-size:.88rem;font-weight:700}
+.rev-l{color:rgba(255,255,255,.3);font-size:.72rem}
+
+/* CONTACT */
+.contact{padding:9rem 6rem;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:7rem}
+.contact h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.5rem,4vw,3.8rem);color:var(--dark);letter-spacing:-2px;margin-bottom:1rem;line-height:.95}
+.contact>div>p{color:var(--muted);line-height:1.9;margin-bottom:2rem;font-weight:400}
+.cl{display:flex;flex-direction:column;gap:1rem}
+.ci{display:flex;align-items:center;gap:1rem;background:white;padding:1.3rem 1.8rem;border-left:4px solid transparent;transition:all .25s;box-shadow:0 4px 16px rgba(0,0,0,.04)}
+.ci:hover{border-color:var(--orange);transform:translateX(4px)}
+.ci-i{width:44px;height:44px;background:var(--orange);display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0}
+.ci-l{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.ci-v{color:var(--dark);font-size:.9rem;margin-top:.2rem;font-weight:600}
+.hcard{background:var(--navy);padding:3rem}
+.hcard h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--orange);margin-bottom:2rem}
+.hr{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.88rem}
+.hr:last-of-type{border:none}
+.hd{color:rgba(255,255,255,.4)}
+.ht{color:var(--sand-l);font-weight:700}
+.hcl{color:rgba(255,255,255,.15)}
+.cb{display:block;text-align:center;background:var(--orange);color:white;padding:1.1rem;text-decoration:none;font-weight:700;font-size:.88rem;letter-spacing:.5px;margin-top:2rem;transition:all .3s;box-shadow:0 8px 24px rgba(232,90,24,.3)}
+.cb:hover{background:var(--dark);transform:translateY(-2px);box-shadow:0 16px 40px rgba(232,90,24,.3)}
+
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.05);padding:3rem 6rem;display:flex;justify-content:space-between;align-items:center}
+.fl{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:white;letter-spacing:-1px}
+.fl span{color:var(--orange)}
+.fc{color:rgba(255,255,255,.3);font-size:.75rem}
+.fls{display:flex;gap:2rem}
+.fls a{color:rgba(255,255,255,.35);text-decoration:none;font-size:.75rem;letter-spacing:.5px;transition:color .2s}
+.fls a:hover{color:var(--orange)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}.nav-links{display:none}
+  .hero{grid-template-columns:1fr}.hero-r{display:none}
+  .hero-l{padding:5rem 1.5rem 4rem}
+  .strip{padding:1.5rem}
+  .about,.contact{grid-template-columns:1fr;padding:5rem 1.5rem;gap:3rem}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .services,.reviews{padding:5rem 1.5rem}
+  .svc-grid,.rev-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1.5rem;text-align:center;padding:2.5rem 1.5rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">I'm With <span>The Dog</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Products</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Visit</a></li>
+  </ul>
+  <a href="tel:447949262717" class="nav-btn">📞 Call Us</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-l">
+    <div class="hero-bg">DOG</div>
+    <div class="h-tag">🐾 Irlam, Manchester · Independent Pet Shop</div>
+    <h1>I'm With<br><span class="line2">The Dog...</span></h1>
+    <p class="hero-sub">Manchester's most-loved pet shop.</p>
+    <p>Beautiful interior, massive selection, raw food specialists, and staff who truly love animals. Lizzie and Drew have built something genuinely special in Irlam.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-orange">🐶 Explore Our Shop</a>
+      <a href="tel:447949262717" class="btn-ghost">📞 07949 262717</a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="sc"><div class="sc-n">4.9</div><div class="sc-l">⭐ Google Rating</div></div>
+    <div class="sc"><div class="sc-n">57+</div><div class="sc-l">Five-Star Reviews</div></div>
+    <div class="sc"><div class="sc-n">Raw<br>Food</div><div class="sc-l">Durham Animal Feeds & More</div></div>
+    <div class="sc sc-dark"><div class="sc-n">Beautiful<br>Interior</div><div class="sc-l">Gorgeous Shop · Irlam, Manchester</div></div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="si">🐾 4.9 Stars · Irlam Manchester</div>
+  <div class="si">🥩 Raw Food Specialists</div>
+  <div class="si">🐕 Pets Welcome In Store</div>
+  <div class="si">💛 Lizzie & Drew</div>
+</div>
+
+<section class="about" id="about">
+  <div>
+    <span class="sl">About Us</span>
+    <h2 class="sh">Not Just<br>a Pet Shop.<br><em>A Destination.</em></h2>
+    <p>Lizzie and Drew opened I'm With The Dog with a clear mission — create the pet shop they always wished existed. Beautiful, well-stocked, personal, and run by people who genuinely love animals.</p>
+    <p>Your pets are welcome in store. Accidents happen — no problem. That's just the kind of place this is.</p>
+    <div class="feat-grid">
+      <div class="feat"><span class="feat-icon">🥩</span><div class="feat-title">Raw Food</div><div class="feat-desc">Durham Animal Feeds specialists</div></div>
+      <div class="feat"><span class="feat-icon">🐕</span><div class="feat-title">Pets Welcome</div><div class="feat-desc">Always — accidents too!</div></div>
+      <div class="feat"><span class="feat-icon">🎀</span><div class="feat-title">Gorgeous Shop</div><div class="feat-desc">Beautiful interior and huge selection</div></div>
+      <div class="feat"><span class="feat-icon">💛</span><div class="feat-title">Personal Service</div><div class="feat-desc">Lizzie & Drew know every customer</div></div>
+    </div>
+  </div>
+  <div class="lizzie-card lc">
+    <span class="lc-tag">Customer Review · 5 Stars</span>
+    <div class="lc-stars">★★★★★</div>
+    <p class="lc-text">"Lizzie and Drew are both amazing! So helpful and friendly, always on hand to give advice when our collie is being picky with his food. The shop has a gorgeous interior too. Would highly recommend."</p>
+    <div class="lc-author">— Google Review, 5 Stars</div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-header">
+    <span class="sl">What We Offer</span>
+    <h2 class="sh" style="text-align:center">Everything Your <em>Dog Deserves</em></h2>
+  </div>
+  <div class="svc-grid">
+    <div class="svc"><span class="svc-icon">🥩</span><h3>Raw Pet Food</h3><p>Durham Animal Feeds and more — the best raw food for dogs who deserve real nutrition. Lizzie will help you find the right option.</p></div>
+    <div class="svc"><span class="svc-icon">🎁</span><h3>Toys & Treats</h3><p>Natural treats, enrichment toys, leads, coats, beds and everything else your dog could want — beautifully curated.</p></div>
+    <div class="svc"><span class="svc-icon">💬</span><h3>Expert Advice</h3><p>Got a fussy eater or an allergic dog? Drew and Lizzie have seen it all. Come in and they'll help you find the solution.</p></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <span class="sl">What Customers Say</span>
+    <h2 class="sh">4.9 Stars. <em style="color:var(--orange);font-family:'Libre Baskerville',serif;font-weight:400;font-style:italic">Always.</em></h2>
+  </div>
+  <div class="rev-grid">
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"Great shop — Drew is amazing, always happy to help. You can take your pets with you and if they have a little accident it's cleaned up with no fuss. I go there as often as I can even if I don't need anything!"</p><div class="rev-a"><div class="rev-av">A</div><div><div class="rev-n">Angela K.</div><div class="rev-l">Irlam, Manchester · Google</div></div></div></div>
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"We first visited for our 'allergic to everything' dog. The staff were really friendly and talked us through products suitable for her. We have now become weekly visitors!"</p><div class="rev-a"><div class="rev-av">R</div><div><div class="rev-n">Rachel T.</div><div class="rev-l">Manchester · Google</div></div></div></div>
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"Been using the store for over a year. Always wonderful customer service and great products. Something for every price range. Our dog does really well on the raw food. Couldn't recommend more!"</p><div class="rev-a"><div class="rev-av">S</div><div><div class="rev-n">Sarah B.</div><div class="rev-l">Irlam · Google</div></div></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <span class="sl">Find Us</span>
+    <h2>Come Visit<br>The Shop</h2>
+    <p>On Liverpool Road in Irlam, Manchester. Open Tuesday to Saturday. Dogs always welcome — and so are you, even if you're just browsing!</p>
+    <div class="cl">
+      <div class="ci"><div class="ci-i">📍</div><div><div class="ci-l">Address</div><div class="ci-v">535c Liverpool Rd, Irlam, Manchester M44 6ZS</div></div></div>
+      <div class="ci"><div class="ci-i">📞</div><div><div class="ci-l">Phone</div><div class="ci-v">07949 262717</div></div></div>
+      <div class="ci"><div class="ci-i">🐕</div><div><div class="ci-l">Dogs Welcome</div><div class="ci-v">Always — bring your pet in!</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="hcard">
+      <h3>Opening Hours</h3>
+      <div class="hr"><span class="hd">Monday</span><span class="hcl">Closed</span></div>
+      <div class="hr"><span class="hd">Tuesday – Friday</span><span class="ht">10:00 – 17:00</span></div>
+      <div class="hr"><span class="hd">Saturday</span><span class="ht">10:00 – 15:00</span></div>
+      <div class="hr"><span class="hd">Sunday</span><span class="hcl">Closed</span></div>
+      <a href="tel:447949262717" class="cb">📞 Call 07949 262717</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">I'm With <span>The Dog</span></div>
+  <div class="fc">© 2025 I'm With The Dog · Irlam, Manchester · All rights reserved.</div>
+  <div class="fls"><a href="#about">About</a><a href="#services">Products</a><a href="#contact">Contact</a></div>
+</footer>
+</body>
+</html>
